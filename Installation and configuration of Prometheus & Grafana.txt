@@ -1,7 +1,8 @@
-# Name Installation and configuration of Prometheus & Grafana
-# Author Shashank G
-# Company Name Coempt eduteck private
-# Date 06-08-2025
+# Name: Installation and configuration of Prometheus & Grafana
+# Author: Shashank G
+# Company Name: Coempt eduteck private
+# Date: 06-08-2025
+# Version: 1.0
 
 # - Download tar files from web
 $ cd tmp
