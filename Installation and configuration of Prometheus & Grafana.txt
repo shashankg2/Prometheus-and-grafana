@@ -1,0 +1,69 @@
+# Name Installation and configuration of Prometheus & Grafana
+# Author Shashank G
+# Company Name Coempt eduteck private
+# Date 06-08-2025
+
+# - Download tar files from web
+$ cd tmp
+$ wget httpsgithub.comprometheusmysqld_exporterreleasesdownloadv0.17.2mysqld_exporter-0.17.2.linux-amd64.tar.gz
+$ wget httpsgithub.comprometheusnode_exporterreleasesdownloadv1.9.1node_exporter-1.9.1.linux-amd64.tar.gz
+
+# - Untar both the files
+$ tar -zxvf node_exporter-1.9.1.linux-amd64.tar.gz
+$ tar -zxvf mysqld_exporter-0.17.2.linux-amd64.tar.gz
+
+# - Create nologin users
+$ useradd --no-create-home --shell usrsbinnologin node_exporter
+$ useradd --no-create-home --shell usrsbinnologin mysqld_exporter
+
+#- Change ownership of exporter binaries
+$ chown node_exporternode_exporter usrlocalbinnode_exporter
+$ chown mysqld_exportermysqld_exporter usrlocalbinmysqld_exporter
+
+# - Create systemd Files
+
+$ vim etcsystemdsystemnode_exporter.service
+
+[Unit]
+Description=Node Exporter
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=node_exporter
+Group=node_exporter
+Type=simple
+ExecStart=usrlocalbinnode_exporter
+
+[Install]
+WantedBy=default.target
+
+# - Create systemd Files - mysqld_exporter
+
+$ etcsystemdsystemmysqld_exporter.service
+
+[Unit]
+Description=MySQLd Exporter
+After=network.target
+
+[Service]
+User=mysqld_exporter
+Group=mysqld_exporter
+Type=simple
+EnvironmentFile=etcmysqld_exporter.env
+ExecStart=usrlocalbinmysqld_exporter 
+  --config.my-cnf=$DATA_SOURCE_NAME
+
+[Install]
+WantedBy=multi-user.target
+
+
+$ sudo systemctl daemon-reexec
+$ sudo systemctl daemon-reload
+$ sudo systemctl enable --now node_exporter
+$ sudo systemctl enable --now mysqld_exporter
+
+
+
+
+
